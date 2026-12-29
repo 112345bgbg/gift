@@ -876,7 +876,7 @@ function buildFrost(card,i){
   const base=document.createElement("canvas");base.width=W;base.height=H;base.className="lvl";
   drawPlaceholderPhoto(base.getContext("2d"),W,H);
   const imF=new Image();
-  imF.onload=()=>{drawCover(base.getContext("2d"),imF,W,H,0.5,0.4);};
+  imF.onload=()=>{drawCover(base.getContext("2d"),imF,W,H,0.5,0.95);};
   imF.onerror=()=>{};
   imF.src="photo1.png";
   wrapEl.appendChild(base);
@@ -961,7 +961,7 @@ function buildPuzzle(card,i){
   }
   buildTiles();
   const imP=new Image();
-  imP.onload=()=>{if(cleared)return;drawCover(src.getContext("2d"),imP,W,W,0.6,0.45);tiles.forEach(draw);};
+  imP.onload=()=>{if(cleared)return;drawCover(src.getContext("2d"),imP,W,W,0.5,0.5);tiles.forEach(draw);};
   imP.onerror=()=>{};
   imP.src="photo2.png";
   function draw(t){const g2=t.el.getContext("2d");g2.clearRect(0,0,T,T);g2.drawImage(src,(t.val%N)*T,Math.floor(t.val/N)*T,T,T,0,0,T,T);g2.strokeStyle="rgba(255,255,255,.35)";g2.strokeRect(1,1,T-2,T-2);}
